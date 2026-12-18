@@ -7,6 +7,8 @@ export const defaultContent = {
   site: {
     brand: '그루핑',
     brandEn: 'GROUPING',
+    logoImage: 'logo.png', // public/ 기준 경로 또는 URL. 비우면 텍스트 로고
+    logoImageLight: 'logo-white.png', // 어두운 푸터용
     phone: '031-829-7730',
     kakaoUrl: 'http://pf.kakao.com/_TEWxixj/chat',
     kakaoLabel: '카카오톡 상담',

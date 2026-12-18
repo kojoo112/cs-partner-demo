@@ -6,6 +6,27 @@ import '../styles/site.css'
 
 const HEADER_H = 68
 
+// public/ 상대 경로는 배포 base(/cs-partner-demo/)를 붙이고, URL은 그대로 쓴다
+const assetUrl = (p) => (/^(https?:)?\/\//.test(p) || p.startsWith('data:') ? p : import.meta.env.BASE_URL + p.replace(/^\//, ''))
+
+function Logo({ site }) {
+  if (site.logoImage) {
+    return <img src={assetUrl(site.logoImage)} alt={site.brand} className="logo-img" />
+  }
+  return (
+    <>
+      <span className="logo-mark" aria-hidden="true">
+        <i />
+        <i />
+      </span>
+      <span className="logo-text">
+        {site.brand}
+        <small>{site.brandEn}</small>
+      </span>
+    </>
+  )
+}
+
 function scrollToId(id) {
   const el = document.getElementById(id)
   if (!el) return
@@ -65,14 +86,7 @@ export default function SitePage() {
               window.scrollTo({ top: 0, behavior: 'smooth' })
             }}
           >
-            <span className="logo-mark" aria-hidden="true">
-              <i />
-              <i />
-            </span>
-            <span className="logo-text">
-              {site.brand}
-              <small>{site.brandEn}</small>
-            </span>
+            <Logo site={site} />
           </a>
           <nav className="hdr-nav" aria-label="주요 메뉴">
             {visibleNav.map((n) => (
@@ -99,7 +113,7 @@ export default function SitePage() {
       {menuOpen && (
         <div className="drawer" role="dialog" aria-modal="true">
           <div className="drawer-top">
-            <span className="logo-text">{site.brand}</span>
+            <Logo site={site} />
             <button onClick={() => setMenuOpen(false)} aria-label="메뉴 닫기">
               <Icon name="close" size={24} />
             </button>
@@ -146,7 +160,13 @@ export default function SitePage() {
       <footer className="ftr">
         <div className="wrap ftr-in">
           <div>
-            <p className="ftr-brand">{site.brand}</p>
+            <p className="ftr-brand">
+              {site.logoImageLight ? (
+                <img src={assetUrl(site.logoImageLight)} alt={site.brand} className="ftr-logo" />
+              ) : (
+                site.brand
+              )}
+            </p>
             <p>
               {[site.ceo && `대표 ${site.ceo}`, site.bizNo && `사업자등록번호 ${site.bizNo}`]
                 .filter(Boolean)

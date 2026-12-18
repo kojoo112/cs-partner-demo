@@ -48,6 +48,8 @@ export function itemTemplate(sectionType, key, currentList) {
 export const FIELD_LABELS = {
   brand: '회사명',
   brandEn: '영문명',
+  logoImage: '로고 이미지 (경로/URL, 비우면 텍스트 로고)',
+  logoImageLight: '푸터 로고 이미지 (흰색)',
   phone: '대표 전화번호',
   kakaoUrl: '카카오톡 채널 URL',
   kakaoLabel: '카카오 버튼 문구',

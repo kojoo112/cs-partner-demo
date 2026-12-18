@@ -1006,3 +1006,24 @@
     margin: 0 4px;
   }
 }
+
+/* 이미지 로고 */
+.logo-img {
+  display: block;
+  height: 30px;
+  width: auto;
+}
+.drawer-top .logo-img {
+  height: 26px;
+}
+.ftr-logo {
+  display: block;
+  height: 24px;
+  width: auto;
+  opacity: 0.9;
+}
+@media (max-width: 680px) {
+  .logo-img {
+    height: 26px;
+  }
+}

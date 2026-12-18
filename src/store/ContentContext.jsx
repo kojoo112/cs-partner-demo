@@ -9,7 +9,11 @@ const ContentContext = createContext(null)
 function load() {
   try {
     const raw = localStorage.getItem(STORAGE_KEY)
-    if (raw) return JSON.parse(raw)
+    if (raw) {
+      const saved = JSON.parse(raw)
+      // 나중에 추가된 기본 정보 필드(예: 로고)는 기본값으로 채운다
+      return { ...saved, site: { ...defaultContent.site, ...saved.site } }
+    }
   } catch {
     /* 손상된 데이터는 기본값으로 */
   }
