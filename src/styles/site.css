@@ -43,12 +43,12 @@
 .logo-mark i:first-child {
   left: 0;
   top: 0;
-  background: var(--navy);
+  background: var(--deep);
 }
 .logo-mark i:last-child {
   right: 0;
   bottom: 0;
-  background: var(--blue);
+  background: var(--brand);
   border: 2px solid #fff;
 }
 .logo-text {
@@ -77,8 +77,8 @@
   border-radius: 6px;
 }
 .hdr-nav button:hover {
-  color: var(--blue);
-  background: var(--blue-50);
+  color: var(--brand);
+  background: var(--brand-50);
 }
 .hdr-cta {
   display: flex;
@@ -91,7 +91,7 @@
   gap: 6px;
   font-weight: 700;
   font-size: 15px;
-  color: var(--navy);
+  color: var(--deep);
   font-variant-numeric: tabular-nums;
 }
 .hdr-burger {
@@ -152,11 +152,11 @@
   background: var(--soft);
 }
 .tone-dark {
-  background: var(--navy);
+  background: var(--deep);
   color: #fff;
 }
 .tone-brand {
-  background: var(--blue);
+  background: var(--brand);
   color: #fff;
 }
 .sec-head {
@@ -169,7 +169,7 @@
   gap: 10px;
   font-size: 14px;
   font-weight: 700;
-  color: var(--blue);
+  color: var(--brand);
   margin-bottom: 14px;
 }
 .sec-num {
@@ -193,7 +193,7 @@
   color: var(--muted);
 }
 .sec-head.is-light .sec-label {
-  color: #9db9ff;
+  color: var(--on-deep);
 }
 .sec-head.is-light .sec-num {
   color: rgba(255, 255, 255, 0.55);
@@ -203,7 +203,7 @@
   color: rgba(255, 255, 255, 0.78);
 }
 .tone-brand .sec-head.is-light .sec-label {
-  color: #dbe6ff;
+  color: var(--on-deep);
 }
 
 /* Hero */
@@ -221,8 +221,8 @@
   display: inline-block;
   font-size: 14px;
   font-weight: 600;
-  color: var(--blue);
-  background: var(--blue-50);
+  color: var(--brand);
+  background: var(--brand-50);
   padding: 6px 10px;
   border-radius: 6px;
   margin-bottom: 22px;
@@ -257,7 +257,7 @@
 }
 .hero-tel a {
   font-weight: 700;
-  color: var(--navy);
+  color: var(--deep);
   text-decoration: underline;
   text-underline-offset: 3px;
 }
@@ -266,7 +266,7 @@
   border-radius: 14px;
   background: #fff;
   padding: 22px 22px 16px;
-  box-shadow: 0 1px 0 var(--line), 0 18px 40px -24px rgba(12, 31, 69, 0.25);
+  box-shadow: 0 1px 0 var(--line), 0 18px 40px -24px rgb(from var(--deep) r g b / 0.25);
 }
 .panel-top {
   display: flex;
@@ -323,8 +323,8 @@
   font-weight: 600;
   padding: 3px 8px;
   border-radius: 999px;
-  background: var(--blue-50);
-  color: var(--blue);
+  background: var(--brand-50);
+  color: var(--brand);
 }
 .chip-warn {
   background: #fff4e5;
@@ -357,13 +357,13 @@
   font-size: 36px;
   font-weight: 800;
   letter-spacing: -0.04em;
-  color: var(--navy);
+  color: var(--deep);
   font-variant-numeric: tabular-nums;
 }
 .stat-val small {
   font-size: 18px;
   margin-left: 2px;
-  color: var(--blue);
+  color: var(--brand);
 }
 .stat-label {
   font-size: 14px;
@@ -386,8 +386,8 @@
   display: inline-block;
   font-size: 13px;
   font-weight: 700;
-  color: var(--navy);
-  border: 1px solid #cdd7ea;
+  color: var(--deep);
+  border: 1px solid var(--brand-line);
   padding: 4px 10px;
   border-radius: 6px;
 }
@@ -417,14 +417,14 @@
 }
 .check-list svg {
   margin-top: 4px;
-  color: var(--blue);
+  color: var(--brand);
   flex-shrink: 0;
 }
 .check-list.is-light {
   border-color: rgba(255, 255, 255, 0.15);
 }
 .check-list.is-light svg {
-  color: #8fb0ff;
+  color: var(--on-deep);
 }
 
 /* Services */
@@ -445,7 +445,7 @@
 .svc-no {
   font-size: 13px;
   font-weight: 700;
-  color: var(--blue);
+  color: var(--brand);
   font-variant-numeric: tabular-nums;
 }
 .svc-item h3 {
@@ -504,7 +504,7 @@
   font-size: 12px;
   font-weight: 700;
   letter-spacing: 0.06em;
-  color: #8fb0ff;
+  color: var(--on-deep);
 }
 .logi-steps strong {
   font-size: 17px;
@@ -537,8 +537,8 @@
   width: 30px;
   height: 30px;
   border-radius: 50%;
-  border: 1.5px solid var(--blue);
-  color: var(--blue);
+  border: 1.5px solid var(--brand);
+  color: var(--brand);
   font-weight: 700;
   font-size: 14px;
   display: grid;
@@ -569,9 +569,9 @@
   background: #fff;
 }
 .plan.is-featured {
-  border: 2px solid var(--blue);
+  border: 2px solid var(--brand);
   padding: 29px 25px 25px;
-  box-shadow: 0 20px 40px -28px rgba(29, 78, 216, 0.55);
+  box-shadow: 0 20px 40px -28px var(--brand-shadow);
 }
 .plan-top {
   display: flex;
@@ -588,7 +588,7 @@
   font-size: 12px;
   font-weight: 700;
   color: #fff;
-  background: var(--blue);
+  background: var(--brand);
   padding: 4px 9px;
   border-radius: 6px;
 }
@@ -630,7 +630,7 @@
 }
 .plan-feat svg {
   margin-top: 4px;
-  color: var(--blue);
+  color: var(--brand);
   flex-shrink: 0;
 }
 .plans-note {
@@ -693,7 +693,7 @@
   font-weight: 600;
 }
 .faq-q > span {
-  color: var(--blue);
+  color: var(--brand);
   font-weight: 800;
 }
 .faq-sign {
@@ -778,7 +778,7 @@
 }
 .contact-form input:focus,
 .contact-form select:focus {
-  outline: 2px solid var(--blue);
+  outline: 2px solid var(--brand);
   outline-offset: -1px;
   border-color: transparent;
 }
@@ -802,13 +802,13 @@
   cursor: pointer;
 }
 .seg-opt input:checked + span {
-  border-color: var(--blue);
-  background: var(--blue-50);
-  color: var(--blue);
+  border-color: var(--brand);
+  background: var(--brand-50);
+  color: var(--brand);
   font-weight: 700;
 }
 .seg-opt input:focus-visible + span {
-  outline: 2px solid var(--blue);
+  outline: 2px solid var(--brand);
 }
 .form-done {
   padding: 28px 0;
@@ -817,7 +817,7 @@
 
 /* Footer */
 .ftr {
-  background: #0a1631;
+  background: var(--footer);
   color: rgba(255, 255, 255, 0.6);
   font-size: 13px;
   padding: 40px 0 120px;
@@ -855,10 +855,10 @@
   border-radius: 999px;
   font-weight: 700;
   font-size: 14px;
-  box-shadow: 0 8px 20px -8px rgba(12, 31, 69, 0.45);
+  box-shadow: 0 8px 20px -8px rgb(from var(--deep) r g b / 0.45);
 }
 .fc-tel {
-  background: var(--navy);
+  background: var(--deep);
   color: #fff;
 }
 .fc-kakao {

@@ -1,13 +1,38 @@
-:root {
+/* 컬러 프리셋: <html data-theme="blue|orange"> (admin > 기본 정보에서 선택) */
+:root,
+[data-theme='blue'] {
   --ink: #111a2e;
   --ink-2: #3a4458;
   --muted: #6b7486;
   --line: #e2e7ef;
   --soft: #f4f6fa;
-  --blue: #1d4ed8;
-  --blue-600: #1a44bf;
-  --blue-50: #eef3fe;
-  --navy: #0c1f45;
+  --brand: #1d4ed8;
+  --brand-600: #1a44bf;
+  --brand-50: #eef3fe;
+  --brand-line: #cdd7ea;
+  --brand-shadow: rgba(29, 78, 216, 0.55);
+  --deep: #0c1f45;
+  --on-deep: #9db9ff;
+  --footer: #0a1631;
+}
+
+[data-theme='orange'] {
+  --ink: #191919;
+  --ink-2: #444444;
+  --muted: #7a7a7a;
+  --line: #ebe7e4;
+  --soft: #f8f6f4;
+  --brand: #ff5c00;
+  --brand-600: #e65200;
+  --brand-50: #fff1e8;
+  --brand-line: #f5cfb6;
+  --brand-shadow: rgba(255, 92, 0, 0.45);
+  --deep: #1f1f1f;
+  --on-deep: #ff9a5c;
+  --footer: #111111;
+}
+
+:root {
   --kakao: #fee500;
   --warn: #b45309;
   --radius: 10px;
@@ -104,11 +129,11 @@ button {
   width: 100%;
 }
 .btn-primary {
-  background: var(--blue);
+  background: var(--brand);
   color: #fff;
 }
 .btn-primary:hover {
-  background: var(--blue-600);
+  background: var(--brand-600);
 }
 .btn-outline {
   border-color: #c9d3e3;
@@ -116,8 +141,8 @@ button {
   color: var(--ink);
 }
 .btn-outline:hover {
-  border-color: var(--blue);
-  color: var(--blue);
+  border-color: var(--brand);
+  color: var(--brand);
 }
 .btn-ghost {
   border-color: var(--line);
@@ -129,7 +154,7 @@ button {
 }
 .btn-white {
   background: #fff;
-  color: var(--navy);
+  color: var(--deep);
 }
 .btn-kakao {
   background: var(--kakao);

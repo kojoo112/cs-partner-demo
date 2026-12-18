@@ -148,7 +148,9 @@ export default function SitePage() {
           <div>
             <p className="ftr-brand">{site.brand}</p>
             <p>
-              대표 {site.ceo} · 사업자등록번호 {site.bizNo}
+              {[site.ceo && `대표 ${site.ceo}`, site.bizNo && `사업자등록번호 ${site.bizNo}`]
+                .filter(Boolean)
+                .join(' · ')}
               <br />
               {site.address}
               <br />

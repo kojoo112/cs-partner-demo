@@ -1,19 +1,22 @@
-// 모든 문구는 데모용 mock 데이터입니다. 실제 회사/수치와 무관합니다.
+// 데모용 콘텐츠.
+// 회사 정보·지표는 grouping.ai 공개 페이지(과거 정보 포함) 기준이고,
+// 요금제·후기·상담 현황 등은 mock 입니다.
 
 export const defaultContent = {
+  theme: 'orange', // 'orange' | 'blue'
   site: {
-    brand: '온콜파트너스',
-    brandEn: 'ONCALL PARTNERS',
-    phone: '1600-0000',
-    kakaoUrl: 'https://pf.kakao.com/',
+    brand: '그루핑',
+    brandEn: 'GROUPING',
+    phone: '031-829-7730',
+    kakaoUrl: 'http://pf.kakao.com/_TEWxixj/chat',
     kakaoLabel: '카카오톡 상담',
     phoneLabel: '전화 상담',
-    hours: '평일 09:00 - 18:00 (점심 12:30 - 13:30)',
-    email: 'hello@oncall-partners.example',
-    address: '서울특별시 성동구 성수이로 00, 0층',
-    ceo: '홍길동',
-    bizNo: '000-00-00000',
-    copyright: '© 2026 ONCALL PARTNERS. Demo site.',
+    hours: '평일 09:00 - 17:00 (주말·공휴일 문의는 익영업일 답변)',
+    email: 'info@grouping.ai',
+    address: '경기도 고양시 덕양구 향동로 201',
+    ceo: '',
+    bizNo: '729-86-02044',
+    copyright: 'Copyright 2021 Grouping Co., Ltd. All Rights Reserved. · Demo site',
   },
 
   nav: [
@@ -30,10 +33,10 @@ export const defaultContent = {
       type: 'hero',
       visible: true,
       data: {
-        eyebrow: '쇼핑몰 · 브랜드 CS 아웃소싱',
-        title: '문의 응대는 저희가,\n대표님은 판매에만.',
+        eyebrow: '패션 이커머스 CX 대행 · 4PL 풀필먼트',
+        title: '고객 문의는 그루핑이,\n대표님은 판매에만.',
         subtitle:
-          '스마트스토어, 자사몰, 오픈마켓 문의를 전담 상담팀이 대신 처리합니다. 교환·반품이 생기면 연계 물류센터까지 한 번에 이어집니다.',
+          '스마트스토어, 자사몰, 오픈마켓 문의를 전담 CX팀이 대신 처리합니다. 교환·반품이 생기면 그루핑 풀필먼트 센터의 회수·검품·재출고까지 한 번에 이어집니다.',
         primaryLabel: '무료 상담 신청',
         secondaryLabel: '요금제 보기',
         panelTitle: '오늘 처리 현황',
@@ -52,10 +55,10 @@ export const defaultContent = {
       visible: true,
       data: {
         items: [
-          { value: '320', unit: '+', label: '함께하는 셀러·브랜드' },
-          { value: '4.2', unit: '분', label: '평균 첫 응답 시간' },
-          { value: '96.8', unit: '%', label: '월 평균 응대 완료율' },
-          { value: '2', unit: '곳', label: '연계 물류센터 (경기·충청)' },
+          { value: '350', unit: '곳+', label: '누적 고객사' },
+          { value: '65', unit: '만건+', label: '월 평균 발송량' },
+          { value: '99.9', unit: '%', label: '당일 출고율' },
+          { value: '99.9', unit: '%', label: '재계약률' },
         ],
       },
     },
@@ -70,7 +73,7 @@ export const defaultContent = {
         items: [
           {
             tag: '1인 사업자',
-            title: '혼자 운영하는 스토어',
+            title: '혼자 운영하는 패션 스토어',
             desc: '상품 등록하다가 문의 알림에 끊기는 일이 반복된다면, 반복 문의부터 넘겨 주세요.',
             points: ['배송·교환 문의 1차 응대', '주간 문의 요약 리포트', '월 300건부터 시작'],
           },
@@ -114,13 +117,17 @@ export const defaultContent = {
       data: {
         label: '물류 연계',
         title: '상담에서 끝나지 않고\n물류까지 이어집니다',
-        desc: '교환·반품 문의가 들어오면 상담원이 연계 물류센터에 바로 회수를 요청합니다. 셀러가 택배사, 창고, 고객 사이를 오갈 필요가 없습니다.',
-        points: ['자체 연계 물류센터 2곳 운영', '입고·보관·출고 대행 별도 계약 가능', '반품 검수 사진을 상담 기록에 첨부'],
+        desc: '교환·반품 문의가 들어오면 CX 상담원이 그루핑 풀필먼트 센터에 바로 회수를 요청합니다. 셀러가 택배사, 창고, 고객 사이를 오갈 필요가 없습니다.',
+        points: [
+          '김포·고양·양주·이천·파주 풀필먼트 센터 운영 (총 11,500평)',
+          '국내 주요 쇼핑몰 95% 연동',
+          '재고 오차율 0.01%, 패션 검품(QC) 경력 10년 이상 팀',
+        ],
         steps: [
           { title: '문의 접수', desc: '고객 교환·반품 요청 확인' },
           { title: '회수 요청', desc: '연계 택배사 회수 접수' },
-          { title: '입고 검수', desc: '물류센터 검수 후 사진 공유' },
-          { title: '재출고·환불', desc: '결과 안내 후 처리 완료' },
+          { title: '입고 검품', desc: '프리미엄 QC 검품 후 사진 공유' },
+          { title: '재출고·환불', desc: '마감 전 주문 당일 출고' },
         ],
       },
     },
@@ -190,8 +197,8 @@ export const defaultContent = {
         label: '고객 후기',
         title: '먼저 맡겨 본 분들의 이야기',
         items: [
-          { quote: '저녁마다 문의 답장하느라 퇴근이 없었는데, 이제는 아침에 리포트만 봅니다.', name: '김OO 대표', company: '생활용품 스마트스토어' },
-          { quote: '공구 오픈 날 문의가 평소 8배였는데 누락 없이 처리됐어요. 반품 회수까지 알아서 해줘서 놀랐습니다.', name: '이OO 팀장', company: '뷰티 마케팅 에이전시' },
+          { quote: '저녁마다 문의 답장하느라 퇴근이 없었는데, 이제는 아침에 리포트만 봅니다.', name: '김OO 대표', company: '여성의류 스마트스토어' },
+          { quote: '공구 오픈 날 문의가 평소 8배였는데 누락 없이 처리됐어요. 반품 회수까지 알아서 해줘서 놀랐습니다.', name: '이OO 팀장', company: '패션 마케팅 에이전시' },
           { quote: '채널별로 다르던 응대 기준이 하나로 정리된 게 제일 큽니다.', name: '박OO 실장', company: '패션 자사몰' },
         ],
       },
@@ -206,7 +213,7 @@ export const defaultContent = {
         items: [
           { q: '최소 계약 기간이 있나요?', a: '없습니다. 월 단위로 계약하며, 해지는 다음 달 시작 7일 전까지 알려 주시면 됩니다.' },
           { q: '상담원이 우리 상품을 잘 알 수 있을까요?', a: '시작 전 상품·정책 기준으로 매뉴얼을 함께 만들고, 첫 2주 동안 매일 응대 결과를 공유하며 보완합니다.' },
-          { q: '물류 연계는 꼭 함께 써야 하나요?', a: '아닙니다. 기존에 쓰시는 창고가 있다면 그쪽으로 회수 요청을 넣어 드립니다.' },
+          { q: '그루핑 풀필먼트를 꼭 함께 써야 하나요?', a: '아닙니다. CX 대행만 이용하실 수 있고, 기존에 쓰시는 창고가 있다면 그쪽으로 회수 요청을 넣어 드립니다.' },
           { q: '문의량이 요금제 기준을 넘으면 어떻게 되나요?', a: '초과분은 건당 단가로 정산하며, 두 달 연속 초과 시 상위 요금제를 안내해 드립니다.' },
         ],
       },

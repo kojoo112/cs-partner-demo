@@ -10,7 +10,7 @@ import '../styles/admin.css'
 const TABS = [
   { key: 'sections', label: '메인 섹션' },
   { key: 'nav', label: '네비게이션 메뉴' },
-  { key: 'site', label: '기본 정보·연락처' },
+  { key: 'site', label: '테마·기본 정보' },
   { key: 'data', label: '데이터 관리' },
 ]
 
@@ -265,12 +265,43 @@ function NavPanel() {
 }
 
 /* ---------------- 기본 정보 ---------------- */
+const THEMES = [
+  { key: 'orange', label: '오렌지', desc: '그루핑 브랜드 컬러', swatch: ['#ff5c00', '#1f1f1f', '#fff1e8'] },
+  { key: 'blue', label: '블루', desc: '신뢰감 있는 B2B 톤', swatch: ['#1d4ed8', '#0c1f45', '#eef3fe'] },
+]
+
 function SitePanel() {
+  const { content, update } = useContent()
+  const current = content.theme || 'orange'
   return (
     <div className="pane pane-narrow">
       <div className="pane-head">
+        <h2>컬러 테마</h2>
+        <p>사이트 전체의 버튼, 강조색, 어두운 섹션 색이 함께 바뀝니다.</p>
+      </div>
+      <div className="theme-grid" role="radiogroup" aria-label="컬러 테마">
+        {THEMES.map((t) => (
+          <button
+            key={t.key}
+            role="radio"
+            aria-checked={current === t.key}
+            className={`theme-card${current === t.key ? ' is-on' : ''}`}
+            onClick={() => update((d) => (d.theme = t.key))}
+          >
+            <span className="theme-swatch">
+              {t.swatch.map((c) => (
+                <i key={c} style={{ background: c }} />
+              ))}
+            </span>
+            <strong>{t.label}</strong>
+            <span>{t.desc}</span>
+          </button>
+        ))}
+      </div>
+
+      <div className="pane-head pane-head-gap">
         <h2>기본 정보 · 연락처</h2>
-        <p>헤더, 푸터, 전화·카카오톡 상담 버튼에 공통으로 쓰입니다.</p>
+        <p>헤더, 푸터, 전화·카카오톡 상담 버튼에 공통으로 쓰입니다. 비워 둔 항목은 푸터에 표시되지 않습니다.</p>
       </div>
       <FieldEditor path={['site']} sectionType="site" />
     </div>

@@ -2,7 +2,8 @@ import { createContext, useCallback, useContext, useEffect, useState } from 'rea
 import { defaultContent } from '../data/defaultContent'
 import { clone } from '../data/schema'
 
-const STORAGE_KEY = 'oncall-demo-content-v1'
+// 기본 콘텐츠 구조가 바뀌면 버전을 올려 예전 저장본 대신 새 기본값을 쓰게 한다
+const STORAGE_KEY = 'grouping-demo-content-v2'
 const ContentContext = createContext(null)
 
 function load() {
@@ -23,6 +24,11 @@ export function ContentProvider({ children }) {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(content))
     setSavedAt(new Date())
   }, [content])
+
+  // 컬러 프리셋 적용
+  useEffect(() => {
+    document.documentElement.dataset.theme = content.theme || 'orange'
+  }, [content.theme])
 
   // 다른 탭(admin ↔ 사이트)에서 바뀐 내용 반영
   useEffect(() => {
