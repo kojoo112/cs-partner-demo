@@ -1,0 +1,63 @@
+import { createContext, useCallback, useContext, useEffect, useState } from 'react'
+import { defaultContent } from '../data/defaultContent'
+import { clone } from '../data/schema'
+
+const STORAGE_KEY = 'oncall-demo-content-v1'
+const ContentContext = createContext(null)
+
+function load() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY)
+    if (raw) return JSON.parse(raw)
+  } catch {
+    /* 손상된 데이터는 기본값으로 */
+  }
+  return clone(defaultContent)
+}
+
+export function ContentProvider({ children }) {
+  const [content, setContent] = useState(load)
+  const [savedAt, setSavedAt] = useState(null)
+
+  useEffect(() => {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(content))
+    setSavedAt(new Date())
+  }, [content])
+
+  // 다른 탭(admin ↔ 사이트)에서 바뀐 내용 반영
+  useEffect(() => {
+    const onStorage = (e) => {
+      if (e.key === STORAGE_KEY && e.newValue) setContent(JSON.parse(e.newValue))
+    }
+    window.addEventListener('storage', onStorage)
+    return () => window.removeEventListener('storage', onStorage)
+  }, [])
+
+  // 불변 업데이트: draft를 직접 수정하는 함수를 받는다
+  const update = useCallback((mutator) => {
+    setContent((prev) => {
+      const next = clone(prev)
+      mutator(next)
+      return next
+    })
+  }, [])
+
+  const reset = useCallback(() => setContent(clone(defaultContent)), [])
+  const replace = useCallback((data) => setContent(clone(data)), [])
+
+  return (
+    <ContentContext.Provider value={{ content, update, reset, replace, savedAt }}>
+      {children}
+    </ContentContext.Provider>
+  )
+}
+
+export function useContent() {
+  return useContext(ContentContext)
+}
+
+export function moveItem(list, from, to) {
+  if (to < 0 || to >= list.length || from === to) return
+  const [it] = list.splice(from, 1)
+  list.splice(to, 0, it)
+}
